@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jule 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#ffb6c1,#ffd1dc,#ffe4ec);
+  color:#444;
+  overflow:hidden;
+}
+
+/* === SCRATCH === */
+#scratchScreen{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff5fa2,#ff9acb);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:10;
+}
+
+#scratchText{
+  color:white;
+  font-size:22px;
+  margin-bottom:15px;
+  text-shadow:0 2px 5px rgba(0,0,0,.3);
+}
+
+canvas{
+  border-radius:15px;
+}
+
+/* === LOADING === */
+#loading{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff7eb3,#ff65a3);
+  color:white;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:9;
+}
+
+.loader{
+  width:55px;
+  height:55px;
+  border:6px solid rgba(255,255,255,.4);
+  border-top:6px solid white;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+  margin-bottom:15px;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg);}
+}
+
+/* === CONTENT === */
+#content{
+  display:none;
+  height:100vh;
+  overflow-y:auto;
+  padding:20px;
+}
+
+.header{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.photo{
+  width:150px;
+  height:150px;
+  margin:0 auto 15px;
+  border-radius:50%;
+  overflow:hidden;
+  border:5px solid #fff;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.header h1{
+  font-size:36px;
+  color:white;
+  text-shadow:0 3px 8px rgba(0,0,0,.3);
+}
+
+.card{
+  background:rgba(255,255,255,.95);
+  border-radius:25px;
+  padding:25px;
+  line-height:1.9;
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+  animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.card p{
+  margin-bottom:16px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCRATCH -->
+<div id="scratchScreen">
+  <div id="scratchText">💌 Gosok Surat Cinta 💌</div>
+  <canvas id="scratchCanvas" width="300" height="150"></canvas>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="loader"></div>
+  <div>Membuka kenangan manis...</div>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+  <div class="header">
+    <div class="photo">
+      <!-- GANTI jule.jpg dengan nama foto kamu -->
+      <img src="Julesayang.jpg" alt="Julesayang.jpg">
+    </div>
+    <h1>Happy Birthday<br>Jule 💖</h1>
+  </div>
+
+  <div class="card">
+    <p>Hari ini adalah hari yang istimewa, hari di mana seseorang yang berharga lahir ke dunia.</p>
+
+    <p>Jule, kamu adalah sosok yang kehadirannya selalu membawa rasa hangat, rasa nyaman, dan kenangan yang tidak mudah dilupakan.</p>
+
+    <p>Setiap tawa, cerita, dan momen sederhana bersamamu adalah bagian dari kenangan indah yang tersimpan rapi.</p>
+
+    <p>Semoga di usia yang baru ini, langkahmu selalu dipermudah, hatimu selalu dikuatkan, dan harapan-harapan baikmu perlahan menjadi nyata.</p>
+
+    <p>Jika suatu hari kamu merasa ragu, ingatlah bahwa kamu sudah melewati banyak hal hebat, dan kamu pantas mendapatkan kebahagiaan yang tulus.</p>
+
+    <p>Terima kasih telah menjadi bagian dari cerita indah dan kenangan yang bermakna.</p>
+
+    <p>Selamat ulang tahun, Jule 🎂  
+    Semoga hidupmu selalu dipenuhi cinta, senyum, dan keajaiban kecil yang membuatmu bahagia 💕</p>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('scratchCanvas');
+const ctx = canvas.getContext('2d');
+
+ctx.fillStyle = '#ffb6c1';
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.globalCompositeOperation = 'destination-out';
+
+let scratching=false;
+let cleared=0;
+
+function scratch(e){
+  if(!scratching) return;
+  const rect=canvas.getBoundingClientRect();
+  const x=(e.touches?e.touches[0].clientX:e.clientX)-rect.left;
+  const y=(e.touches?e.touches[0].clientY:e.clientY)-rect.top;
+
+  ctx.beginPath();
+  ctx.arc(x,y,18,0,Math.PI*2);
+  ctx.fill();
+
+  cleared++;
+  if(cleared>90){
+    document.getElementById('scratchScreen').style.display='none';
+    document.getElementById('loading').style.display='flex';
+    setTimeout(()=>{
+      document.getElementById('loading').style.display='none';
+      document.getElementById('content').style.display='block';
+      document.body.style.overflow='auto';
+    },2000);
+  }
+}
+
+canvas.addEventListener('mousedown',()=>scratching=true);
+canvas.addEventListener('mouseup',()=>scratching=false);
+canvas.addEventListener('mousemove',scratch);
+
+canvas.addEventListener('touchstart',()=>scratching=true);
+canvas.addEventListener('touchend',()=>scratching=false);
+canvas.addEventListener('touchmove',scratch);
+</script>
+
+</body>
+</html>
